@@ -12,6 +12,7 @@ npm-debug.log*
 # AI/CLI tools
 .gemini/
 .gemini-clipboard/
+.wrangler/
 
 # IDE/Editor
 .idea/
