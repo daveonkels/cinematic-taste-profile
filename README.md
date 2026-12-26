@@ -8,7 +8,7 @@ Dave Onkels' movie taste at [cinema.onk.io](https://cinema.onk.io). 819 movies, 
 - **The shelves.** 48 favorites on 12 shelves, drawn with the House Cinema poster system: navy `#101825`, ivory `#FFF0D5`, one flat accent per card, Figtree Black, one prop with a small surprise. Opening a shelf expands its disc to fill the screen. Each shelf has its own link, such as `#go-in-blind`.
 - **Would I like it?** Pick traits, get a verdict and the closest favorite.
 
-No build step, no frameworks, no dependencies. Figtree loads from Google Fonts.
+No build step, no frameworks, no dependencies. Figtree v9 is served locally from [public/fonts](public/fonts) under the [SIL Open Font License](public/fonts/OFL.txt). The variable WOFF2 files cover Latin and extended Latin.
 
 ## Files
 
