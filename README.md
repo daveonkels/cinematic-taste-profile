@@ -1,47 +1,32 @@
-# Cinematic Taste Profile
+# Seen a few movies
 
-A personal microsite visualizing Dave Onkels' movie-watching data through interactive data visualizations.
+Dave Onkels' movie taste at [cinema.onk.io](https://cinema.onk.io). 819 movies, one dot each.
 
-## Features
+## How it works
 
-- **Genre DNA** - Voronoi treemap showing genre distribution (Drama 31.3%, Comedy 30.3%, Action 17.6%, etc.) with click-to-explore drawer showing top films per genre
-- **Era Timeline** - Animated horizontal bars showing viewing habits by decade (2010s dominant at 37.1%)
-- **Director Constellation** - Force-directed graph visualizing frequently watched directors
-- **Pattern Cards** - Insights like time-loop film obsession and genre blending patterns
-- **Critical Peaks** - Grid of 48 favorite films with locally-cached movie posters
+- **The reel.** One canvas holds exactly 819 dots. Each scene in `js/stage.js` gives every dot a target, and springs move them there. The counts on screen are always the number of dots you can see.
+- **The shelves.** 48 favorites on 12 shelves, drawn with the House Cinema poster system: navy `#101825`, ivory `#FFF0D5`, one flat accent per card, Figtree Black, one prop with a small surprise. Opening a shelf expands its disc to fill the screen. Each shelf has its own link, such as `#go-in-blind`.
+- **Would I like it?** Pick traits, get a verdict and the closest favorite.
 
-## Tech Stack
+No build step, no frameworks, no dependencies. Figtree loads from Google Fonts.
 
-- **Vanilla JS** - No frameworks, pure JavaScript
-- **D3.js** - Data visualizations (Voronoi, force graphs)
-- **CSS Custom Properties** - Theming and responsive design
-- **Google Fonts** - Playfair Display, Source Sans 3, JetBrains Mono
-
-## Design
-
-Editorial aesthetic inspired by the Criterion Collection:
-- Dark cinematic palette (`#1a1a1a` background)
-- Refined typography with serif headings
-- Smooth animations (CSS transitions + D3)
-- Mobile-responsive layout
-
-## Structure
+## Files
 
 ```
-├── index.html          # Main page
-├── css/
-│   └── styles.css      # All styles + CSS variables
-├── js/
-│   ├── data.js         # Movie data (genres, eras, films)
-│   ├── charts.js       # D3 visualizations
-│   ├── animations.js   # Scroll animations
-│   ├── tmdb.js         # Local poster loader
-│   └── main.js         # App initialization
-├── images/
-│   └── posters/        # 48 cached movie posters
-└── cinema-taste.png    # Header background image
+public/
+├── index.html       Scene text and page structure
+├── css/styles.css
+├── js/data.js       Counts, shelves, film tags, traits
+├── js/icons.js      Poster artwork as SVG
+├── js/stage.js      The 819 dots
+├── js/main.js       Scroll, shelves, verdict
+└── images/posters/  Film posters from TMDB
 ```
 
-## Data Source
+## Changing things
 
-Movie data derived from personal Letterboxd viewing history.
+- **Add a favorite:** add it to a shelf in `js/data.js`, with its poster in `images/posters/`. Update "48" in `index.html`.
+- **Add a shelf:** add a record in `js/data.js` and an icon in `js/icons.js`. Icons use the 1000 x 1500 poster grid, with the disc centered at (500, 556), radius 340.
+- **Update the counts:** the six decades must add up to `total`. Scene text in `index.html` states some of the numbers in words.
+
+Viewing history comes from Letterboxd. Posters come from TMDB, which does not endorse this site.
